@@ -29,7 +29,7 @@ plan.json
 Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face, direction), fall_back,
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
-point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
+point (xy), face (face), turn (yaw), alive (until), hide, show, swap (with: sparkles on both people for a body swap), sfx (name, gain), hold (item), sit (on), stand,
 lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
@@ -753,6 +753,10 @@ def build_beat(plan, i):
             a.show(t, False)
             S.effect(t, "sparkle", pos=(a.value("root.x", t), a.value("root.y", t), 2.5), n=6, area=1.6)
             S.effect(t, "sfx", name="ui_pop", gain=0.5)
+        elif verb == "swap":                         # body swap flash: sparkles on both people ("with": other actor)
+            for p in (a, actors[d["with"]]):
+                S.effect(t, "sparkle", pos=(p.value("root.x", t), p.value("root.y", t), 2.5), n=8, area=1.8)
+            S.effect(t, "sfx", name="ui_pop", gain=0.6)
         elif verb == "show":
             a.visible = [(0.0, False), (t, True)]
         else:
