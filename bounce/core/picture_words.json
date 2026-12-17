@@ -1008,6 +1008,17 @@
     "held:cash",
     "prop:money_pile"
    ]
+  },
+  {
+   "words": [
+    "cake",
+    "candles",
+    "candle",
+    "birthday"
+   ],
+   "need": [
+    "prop:birthday_cake"
+   ]
   }
  ]
 }

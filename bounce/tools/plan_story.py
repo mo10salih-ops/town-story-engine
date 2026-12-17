@@ -29,7 +29,7 @@ plan.json
 Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face, direction), fall_back,
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
-point (xy), face (face), turn (yaw), alive (until), hide, show, swap (with: sparkles on both people for a body swap), shrink (to: size x normal, dur; "sizes": {"leo": 0.5} on a beat starts it small), sfx (name, gain), hold (item), sit (on), stand,
+point (xy), face (face), turn (yaw), alive (until), hide, show, swap (with: sparkles on both people for a body swap), aura (color: a coloured glow turns on, null = off; "auras": {"mia": "#a855f7"} on a beat = glowing from the start), shrink (to: size x normal, dur; "sizes": {"leo": 0.5} on a beat starts it small), sfx (name, gain), hold (item), sit (on), stand,
 lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
@@ -477,6 +477,9 @@ def build_beat(plan, i):
     for name, sc in (b.get("sizes") or {}).items():     # "sizes": {"leo": 0.5} = starts the beat at that size
         if name in actors:
             actors[name].ch["root.scale"].default = float(sc)
+    for name, col in (b.get("auras") or {}).items():    # "auras": {"mia": "#a855f7"} = glows in that colour all beat
+        if name in actors:
+            actors[name].aura_keys = [(0.0, col)]
     for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
         if name in actors:
             actors[name].fly_start = float(h)
@@ -568,7 +571,7 @@ def build_beat(plan, i):
         elif verb == "unturkey":                     # the person pops back (turkey `id` hides at t)
             a.visible = [(0.0, False), (t, True)]
             S.effect(t, "sparkle", pos=(a.value("root.x", t), a.value("root.y", t), 2.5), n=5, area=1.5)
-            S.effect(t, "sfx", name="sparkle", gain=0.6)
+            S.effect(t, "sfx", name="ui_maximize", gain=0.6)
             reactions.append((t, a))
         elif verb == "sink":                         # {"to": depth studs (0 = standing on the floor), "dur"}
             sink_to(a, t, d.get("to", _depth_at(a, t) + d.get("by", 0.3)), d.get("dur", 0.35))
@@ -763,6 +766,10 @@ def build_beat(plan, i):
         elif verb == "shrink":                       # {"to": 0.5 (x normal size), "dur": 0.6}: shrink / grow
             a.move(t, d.get("dur", 0.6), {"root.scale": d["to"]}, ease="out")
             S.effect(t, "sfx", name="ui_pop", gain=0.5)
+        elif verb == "aura":                         # {"color": "#hex"} glow turns on (null: off)
+            a.aura_keys = getattr(a, "aura_keys", []) + [(t, d.get("color"))]
+            S.effect(t, "sparkle", pos=(a.value("root.x", t), a.value("root.y", t), 2.5), n=8, area=1.8)
+            S.effect(t, "sfx", name="ui_maximize", gain=0.6)
         elif verb == "show":
             a.visible = [(0.0, False), (t, True)]
         else:

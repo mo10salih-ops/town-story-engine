@@ -670,6 +670,12 @@ class Scene:
                         else:
                             break
                     fr["actors"][a.name]["girth"] = round(g, 4)
+                col = None
+                for (t0, c) in sorted(getattr(a, "aura_keys", []), key=lambda k: k[0]):  # aura colour (plan_story aura)
+                    if t >= t0:
+                        col = c
+                if col:
+                    fr["actors"][a.name]["aura"] = col
                 if getattr(a, "bug_keys", None):                      # cooties stage 0..3 (plan_story bug/cure)
                     g = 0.0
                     for (t0, val, dur) in sorted(a.bug_keys):

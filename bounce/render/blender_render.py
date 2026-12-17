@@ -183,6 +183,48 @@ for aname, rig in rigs.items():
         BELLY[aname] = shell
         rig["collection"].objects.link(shell) if shell.name not in rig["collection"].objects else None
 
+# power aura (baked "aura": "#hex"): a glowing shell, bright at its edges, plus a coloured light; follows root + scale
+AURA = {}
+for aname, rig in rigs.items():
+    if any("aura" in fr["actors"].get(aname, {}) for fr in frames):
+        m = bpy.data.materials.new(aname + "_aura")
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.inputs["Blend"].default_value = 0.35
+        pw = nt.nodes.new("ShaderNodeMath")
+        pw.operation = "POWER"                              # glow only at the rim, body stays clear
+        pw.inputs[1].default_value = 2.5
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs["Strength"].default_value = 4.0
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lw.outputs["Facing"], pw.inputs[0])
+        nt.links.new(pw.outputs[0], mix.inputs[0])
+        nt.links.new(tr.outputs[0], mix.inputs[1])
+        nt.links.new(em.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], out.inputs["Surface"])
+        m.surface_render_method = "BLENDED"
+        m.use_backface_culling = True
+        m["no_haze"] = True
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1.0)
+        sh = bpy.context.object
+        bpy.ops.object.shade_smooth()
+        sh.name = aname + "_aura"
+        sh.data.materials.append(m)
+        sh.visible_shadow = False
+        sh.parent = rig["root"]
+        sh.location = (0, 0, 2.9)
+        lt = bpy.data.objects.new(aname + "_aura_light", bpy.data.lights.new(aname + "_aura_light", "POINT"))
+        scene.collection.objects.link(lt)
+        lt.data.energy = 900.0
+        lt.data.shadow_soft_size = 1.5
+        lt.parent = rig["root"]
+        lt.location = (0, 1.2, 3.0)
+        AURA[aname] = (sh, lt, em)
+
 # cooties bug kit (baked "bug" 0..3): green spots climb the body (0-1), antennae pop out (2), wings flap (3)
 BUGS = {}
 
@@ -592,6 +634,16 @@ def _apply_frame(scn, *_):
                 root.scale = (rad, rad, 1.0)
         if name in BUGS:
             _bug_update(name, st, vis, t_now)
+        if name in AURA:
+            sh, lt, em = AURA[name]
+            col = st.get("aura")
+            sh.hide_render = lt.hide_render = (not vis) or not col
+            if col:
+                rgb = bsets.hexcol(col)
+                em.inputs["Color"].default_value = rgb
+                lt.data.color = rgb[:3]
+                k = 1.0 + 0.06 * math.sin(t_now * 9.0)            # slow pulse
+                sh.scale = (2.6 * k, 1.9 * k, 3.5 * k)
         if name in BELLY:
             g = st.get("girth", 0.0)
             BELLY[name].hide_render = (not vis) or g < 0.03

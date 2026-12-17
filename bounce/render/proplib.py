@@ -215,6 +215,17 @@ def cookie_jar(k):
     k.box((0.5, 0.045, 0.08), (0, 0.61, 0.7), "#b45309", bevel=0.0)
 
 
+def birthday_cake(k):
+    k.cyl(0.95, 0.06, (0, 0, 0.03), "#f8fafc", sides=32)                              # plate
+    k.cyl(0.8, 0.5, (0, 0, 0.31), "#f9a8d4", sides=32)                                # bottom layer
+    k.cyl(0.6, 0.4, (0, 0, 0.76), "#fdf2f8", sides=32)                                # top layer
+    for i, c in enumerate(("#60a5fa", "#facc15", "#34d399", "#f472b6", "#a78bfa")):
+        a = 2 * math.pi * i / 5
+        x, y = 0.35 * math.cos(a), 0.35 * math.sin(a)
+        k.cyl(0.04, 0.3, (x, y, 1.11), c, sides=8)                                    # candle
+        k.sphere(0.06, (x, y, 1.32), "#ffb347", scale=(1, 1, 1.6), emit=6.0)          # flame
+
+
 def plates_broken(k):
     rng = random.Random(11)
     for _ in range(9):
@@ -630,7 +641,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cash money_pile").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon cash money_pile birthday_cake").split()}
 
 
 def build(name, parent=None):
