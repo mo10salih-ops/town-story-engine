@@ -9,6 +9,7 @@ the camera. Actor forward vector for yaw is (-sin yaw, cos yaw).
 Channels (all default 0):
     root.x root.y root.z root.yaw      position (z = height of the lowest body point above the floor while
                                         root.ground = 1, the default) and facing
+    root.scale                         body size (1 = normal; default 1, not 0)
     root.ground                        1 = keep the lowest point of the body at root.z (feet on the floor,
                                         a lying body on the floor); 0 = raw (root.z is the feet base)
     torso.pitch torso.roll torso.twist lean forward +, lean to own right +, turn left +
@@ -27,7 +28,7 @@ import ease as E  # noqa: E402
 
 GROUPS = ("root", "torso", "head", "larm", "rarm", "lleg", "rleg")
 CHANNELS = {
-    "root": ("x", "y", "z", "yaw", "ground", "pivot"),
+    "root": ("x", "y", "z", "yaw", "ground", "pivot", "scale"),
     "torso": ("pitch", "roll", "twist"),
     "head": ("nod", "turn", "tilt"),
     "larm": ("swing", "raise", "twist"),
@@ -35,7 +36,7 @@ CHANNELS = {
     "lleg": ("swing", "raise", "twist"),
     "rleg": ("swing", "raise", "twist"),
 }
-DEFAULT = {"root.ground": 1.0}
+DEFAULT = {"root.ground": 1.0, "root.scale": 1.0}
 F30 = 1 / 30.0
 CAM_FLOOR = 0.3   # lowest camera height (studs)
 # (period s, damping ratio) per group; measured: body period 5-6 fr, zeta ~0.5 (16-20 % overshoot, 1 visible
@@ -342,9 +343,10 @@ class Actor:
             y += dx * math.sin(yw) + dy * math.cos(yw)
         z = p["root.z"]
         g = max(0.0, min(1.0, p["root.ground"]))
+        sc = p["root.scale"]
         if g > 0:
-            z = z - g * lowest_point(eul)
-        return dict(loc=(x, y, z), yaw=math.radians(p["root.yaw"]), eul=eul, pose=p)
+            z = z - g * lowest_point(eul) * sc
+        return dict(loc=(x, y, z), yaw=math.radians(p["root.yaw"]), eul=eul, pose=p, scale=sc)
 
     def bounds(self, t, hair=0.6):
         """World-space box of the posed body at t: dict(min=(x,y,z), max=(x,y,z), head=(x,y,z) head centre,
@@ -352,14 +354,17 @@ class Actor:
         w = self.world(t)
         pts, head = body_points(w["eul"])
         yw = w["yaw"]
-        c, s_ = math.cos(yw), math.sin(yw)
+        sc = w["scale"]
+        c, s_ = math.cos(yw) * sc, math.sin(yw) * sc
         lx, ly, lz = w["loc"]
+        pts = [(px, py, pz * sc) for px, py, pz in pts]
+        head = (head[0], head[1], head[2] * sc)
         wp = [(lx + px * c - py * s_, ly + px * s_ + py * c, lz + pz) for px, py, pz in pts]
         hx, hy, hz = head
         hw = (lx + hx * c - hy * s_, ly + hx * s_ + hy * c, lz + hz)
         mn = tuple(min(q[i] for q in wp) for i in range(3))
         mx = tuple(max(q[i] for q in wp) for i in range(3))
-        return dict(min=mn, max=mx, head=hw, top=max(mx[2], hw[2] + 0.6 + hair))
+        return dict(min=mn, max=mx, head=hw, top=max(mx[2], hw[2] + (0.6 + hair) * sc))
 
     def event(self, t, name, **data):
         """Record a key moment of a move (e.g. "land", "impact", "contact", "sit", "stop") so cameras and
@@ -651,7 +656,7 @@ class Scene:
                 x, y, z = w["loc"]
                 eul = w["eul"]
                 fr["actors"][a.name] = dict(
-                    loc=(x, y, z), yaw=w["yaw"],
+                    loc=(x, y, z), yaw=w["yaw"], scale=round(w["scale"], 4),
                     joints={k: [round(x, 5) for x in v] for k, v in eul.items()},
                     face=a.face_at(t), vis=a.visible_at(t))
                 if getattr(a, "girth_keys", None):                    # belly size 0..1 (plan_story sink/girth)
