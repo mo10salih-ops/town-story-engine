@@ -11,3 +11,9 @@ cast_lineup.png
 
 # your own recording notes
 FILMING_NOTES.md
+
+# short videos: keep the script and code, not the made sound and video
+shorts/*/audio/
+shorts/*/*.mp4
+shorts/*/sheet.jpg
+shorts/*/__pycache__/
