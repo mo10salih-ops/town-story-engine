@@ -182,7 +182,8 @@ def frame(t):
     if k >= 0 and t < (STARTS[k + 1] if k + 1 < len(STARTS) else tm["duration"]) and t - STARTS[k] < 1.2:
         w = WORDS[k]; col = (239, 68, 68) if w in RED else (250, 204, 21) if w in YELLOW else (255, 255, 255)
         sz = 120 * (1 + 0.22 * (1 - ease((t - STARTS[k]) / 0.09)))
-        d.text((W / 2, 1520), tm["words"][k].strip('".,!?;:').upper(), font=font(sz), fill=col + (255,), anchor="mm", stroke_width=int(sz / 9), stroke_fill=(0, 0, 0, 255))
+        txt = tm["words"][k].strip('".,!?;:').upper(); sz *= min(1, 960 / d.textlength(txt, font=font(sz)))   # long words fit the width
+        d.text((W / 2, 1520), txt, font=font(sz), fill=col + (255,), anchor="mm", stroke_width=int(sz / 9), stroke_fill=(0, 0, 0, 255))
     im.alpha_composite(lay)
     return im.convert("RGB")
 
