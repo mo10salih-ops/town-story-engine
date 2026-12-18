@@ -55,7 +55,7 @@ def facts(d, t):
         k = ease((t - T("light") + 0.2) / 3.0); rs2 = np.random.RandomState(4)
         x, y, pts = W / 2, 820, [(W / 2, 820)]
         for i in range(int(160 * k)):
-            ang = rs2.uniform(0, 2 * math.pi); x += math.cos(ang) * 22 + 1.6; y += math.sin(ang) * 22
+            ang = rs2.uniform(0, 2 * math.pi); x += math.cos(ang) * 26 + 3.2; y += math.sin(ang) * 26
             pts.append((x, y))
         if len(pts) > 1: d.line(pts, fill=(255, 255, 255, int(255 * a)), width=5)
     pill(d, "100,000+ YEARS TO ESCAPE", 1450 - 100, fade(t, T("escape") - 0.2, T("skin") - 0.3), (239, 68, 68))

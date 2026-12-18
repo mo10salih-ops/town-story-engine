@@ -4,7 +4,7 @@ LABEL = "DISTANCE TO THE BLACK HOLE"
 START, EPS = 1.5e17, 0.0
 def FMT(v):
     if v >= 1e12: return "{:,} light years".format(int(round(v / LY, -1)))
-    return "{:,} km".format(int(v)) if v >= 1 else "0 km"
+    return "{:,} km".format(int(round(v))) if v >= 0.5 else "0 km"
 STOPS = [(T("one", "thousand", "five"), 1500 * LY), (T("one", "million"), 1e6), (T("one", "thousand", "kilometers"), 1000),
          (T("five", "hundred", "kilometers"), 500), (T("thirty", "kilometers"), 30), (T("inside"), 0.3)]
 BG0, BG1 = ((25, 12, 45), (6, 0, 16)), ((0, 0, 0), (12, 0, 4))
@@ -42,11 +42,11 @@ def facts(d, t):
     pill(d, "TIME SLOWS DOWN", 1320, fade(t, T("time") - 0.1, T("five", "hundred", "kilometers") - 0.2))
     a = fade(t, T("feet") - 0.3, T("thirty", "kilometers") - 0.2)
     if a:
-        st = 1 + 2.5 * ease((t - T("feet")) / 3)
-        cx, top = W / 2 + 380, 1050
+        st = 1 + 1.5 * ease((t - T("feet")) / 3)
+        cx, top = W / 2 + 380, 800
         circ(d, cx, top - 40 * st - 40, 34, fill=(255, 230, 200, int(255 * a)))
         d.rounded_rectangle([cx - 30 / st ** 0.5, top - 40 * st, cx + 30 / st ** 0.5, top + 160 * st], radius=10, fill=(96, 165, 250, int(255 * a)))
-    pill(d, "SPAGHETTIFICATION", 1320, fade(t, T("spaghettification") - 0.1, T("thirty", "kilometers") - 0.2), (239, 68, 68), 80)
+    pill(d, "SPAGHETTIFICATION", 1300, fade(t, T("spaghettification") - 0.1, T("thirty", "kilometers") - 0.2), (239, 68, 68), 80)
     pill(d, "THE POINT OF NO RETURN", 1180, fade(t, T("point") - 0.1, T("inside") - 0.2), (239, 68, 68))
     a = fade(t, T("inside") - 0.2, DUR + 1, 0.5)
     if a: d.rectangle([0, 0, W, H], fill=(0, 0, 0, int(255 * a)))

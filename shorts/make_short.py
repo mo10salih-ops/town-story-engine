@@ -28,7 +28,7 @@ def T(*seq, n=0):
 def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 def fade(t, t0, t1, f=0.35): return max(0, min(1, (t - t0) / f, (t1 - t) / f))
 def poly(d, pts, cx, cy, s, fill, flip=1): d.polygon([(cx + flip * x * s, cy + y * s) for x, y in pts], fill=fill)
-def circ(d, cx, cy, r, **k): d.ellipse([cx - r, cy - r, cx + r, cy + r], **k)
+def circ(d, cx, cy, r, **k): r = max(0, r); d.ellipse([cx - r, cy - r, cx + r, cy + r], **k)   # growing rings start below 0
 
 def pill(d, text, cy, a, color=(250, 204, 21), size=64):
     if a <= 0: return
