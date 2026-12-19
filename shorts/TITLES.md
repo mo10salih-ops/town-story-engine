@@ -52,3 +52,28 @@ Copy each title and description as it is. Every description ends with the same h
 | dinosaurs | The Bigger The Dinosaur, The Scarier It Gets 🦖 | Turkey-sized raptors, T. rex, Argentinosaurus… and the biggest animal ever is alive today. |
 | spin | The Faster It Spins, The Crazier It Gets 🌀 | Figure skaters, F1 engines, a spinning dead star… and why your dentist's drill beats it. |
 | legs | The More Legs, The Creepier It Gets 🐛 | Insects, spiders, centipedes… and the 1,306-legged creature found deep underground. |
+
+## Batch 3
+
+| folder | title | description |
+|---|---|---|
+| eyes | The More Eyes, The Creepier It Gets 👁️ | A jellyfish with 24 eyes and no brain, eyes made of rock, and 30,000 lenses on one dragonfly. |
+| brain | The More Brain Cells, The Smarter It Gets… Right? 🧠 | A sponge with zero, an octopus that thinks with its arms, and an animal with 3x more than you. |
+| fold | Fold A Paper 103 Times And This Happens 📄 | 23 folds beats the tallest building, 42 reaches the Moon… and 103 is thicker than the universe. |
+| light | The Further You Look, The Further Back In Time You See 🔭 | You never see the Sun as it is now, and some light left before humans existed. |
+| gforce | The More G-Force, The Scarier It Gets 🎢 | Roller coasters, fighter pilots, a 214 G crash… and a shrimp punch that boils water. |
+| moon | The Closer You Get To The Moon, The Weirder It Gets 🌕 | It's drifting away, it's narrower than Australia, and the dust smells like gunpowder. |
+| mars | The Closer You Get To Mars, The Weirder It Gets 🔴 | A moon falling apart, a volcano 2.5x taller than Everest, blue sunsets… and Opportunity's last words. |
+| jupiter | The Closer You Get To Jupiter, The Scarier It Gets 🪐 | A hidden ocean, 400 volcanoes, a storm bigger than Earth, and no ground at all. |
+| countries | The Bigger The Country, The Crazier It Gets 🗺️ | A country you can walk across in 20 minutes, and one bigger than Pluto. Maps are lying to you about Africa. |
+| quake | The Stronger The Earthquake, The Scarier It Gets 🌍 | Fires for 3 days, a quake that made the day shorter, and the strongest one ever recorded. |
+| lifespan | The Shorter The Life, The Crazier It Gets ⏳ | A 3-day life, adult mayflies that live 5 minutes, and the shortest-lived thing in the universe. |
+| organism | The Bigger The Living Thing, The Crazier It Gets 🍄 | The blue whale isn't even close. The biggest living thing is hiding underground. |
+| wings | The Bigger The Wings, The Scarier It Gets 🦅 | A condor that didn't flap for 5 hours… and a flying reptile as tall as a giraffe that ate dinosaurs. |
+| eggs | The Bigger The Egg, The Weirder It Gets 🥚 | A kiwi egg a fifth of its mum's weight, an egg worth 150 chicken eggs, and tiny dinosaur eggs. |
+| lasting | The Longer It Lasts, The Weirder It Gets 🔥 | A fire since 1971, a light bulb since 1901, a bell since 1840… and a mountain burning for 6,000 years. |
+| sharks | The Bigger The Shark, The Scarier It Gets 🦈 | A shark that glows, one that eats license plates, and the megalodon. |
+| venom | The Deadlier The Poison, The Scarier It Gets ☠️ | A frog that could kill 10 people, a snake that could kill 100… and the poison people put in their faces. |
+| records | The Longer It Grows, The Weirder It Gets 📏 | The tallest man ever, a 5 m beard, and fingernails 8.65 m long. |
+| snakes | The Bigger The Snake, The Scarier It Gets 🐍 | A snake that fits on a coin, a cobra that looks you in the eye, and Titanoboa. |
+| spiders | The Bigger The Spider, The Creepier It Gets 🕷️ | Spiders in bananas, one as big as a plate that hisses… and a 2.5 m relative. |
