@@ -67,6 +67,33 @@ def iss(d, cx, cy, s, a):
         d.rectangle([cx + (x - 18) * s, cy + 12 * s, cx + (x + 18) * s, cy + 95 * s], fill=p)
     d.rounded_rectangle([cx - 55 * s, cy - 22 * s, cx + 55 * s, cy + 22 * s], radius=int(15 * s), fill=c)
 
+EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+_ec = {}
+def emo(ch, cx, cy, size, a=1, flip=False, rot=0):
+    """paste a colour emoji (single code point) centred at cx, cy, size px across"""
+    if a <= 0 or size < 2: return
+    if ch not in _ec:
+        im = Image.new("RGBA", (200, 200)); ImageDraw.Draw(im).text((100, 100), ch, font=ImageFont.truetype(EMOJI, 109), embedded_color=True, anchor="mm")
+        _ec[ch] = im.crop(im.getbbox())
+    e = _ec[ch]; k = size / max(e.size); e = e.resize((max(1, int(e.width * k)), max(1, int(e.height * k))), Image.LANCZOS)
+    if flip: e = e.transpose(Image.FLIP_LEFT_RIGHT)
+    if rot: e = e.rotate(rot, expand=True, resample=Image.BICUBIC)
+    if a < 1: e.putalpha(e.getchannel("A").point(lambda v: int(v * a)))
+    IM.paste(e, (int(cx - e.width / 2), int(cy - e.height / 2)), e)
+
+NAMES = [(1e27, "OCTILLION"), (1e24, "SEPTILLION"), (1e21, "SEXTILLION"), (1e18, "QUINTILLION"), (1e15, "QUADRILLION"),
+         (1e12, "TRILLION"), (1e9, "BILLION"), (1e6, "MILLION")]
+def big(v, unit=""):
+    """2,500 / 2.69 MILLION / 20 QUADRILLION"""
+    for n, w in NAMES:
+        if v >= n: return "%s %s%s" % (("%.3g" % (v / n)), w, unit)
+    return "{:,}".format(int(round(v))) + unit
+
+def seg(i, t):
+    """visibility of scene i: from just before stop i to just before stop i+1 (-1 = the intro, before the first stop)"""
+    t0 = -1 if i < 0 else STOPS[i][0] - 0.3
+    return fade(t, t0, STOPS[i + 1][0] - 0.2 if i + 1 < len(STOPS) else DUR + 1)
+
 # ---------------------------------------------------------------- theme defaults (facts.py overrides any of them)
 LABEL = "DEPTH"
 FMT = lambda v: "{:,} m".format(int(round(v)))
@@ -100,8 +127,9 @@ BUB = [(rs.uniform(150, 930), rs.uniform(900, 1900), rs.uniform(8, 26), rs.unifo
 RAYS_OUT = [(rs.uniform(0, 2 * math.pi), rs.uniform(0.6, 1.4)) for _ in range(70)]
 
 def frame(t):
+    global IM
     dk = prog(t)
-    im = Image.fromarray((G0 * (1 - dk) + G1 * dk).astype(np.uint8))
+    IM = im = Image.fromarray((G0 * (1 - dk) + G1 * dk).astype(np.uint8))
     d = ImageDraw.Draw(im, "RGBA")                             # RGBA on an RGB image blends each shape over what is below
     ra = int(45 * (1 - dk) ** 2) if RAYS else 0
     if ra > 2:
@@ -162,6 +190,7 @@ def music(path, dur, sr=48000):
 if __name__ == "__main__":
     assert STOPS and all(a[0] < b[0] for a, b in zip(STOPS, STOPS[1:])), STOPS     # word lookups landed in order
     if "--sheet" in sys.argv:                                  # quick check: one frame every 3 s
+        for ts, v in STOPS: i = STARTS.index(ts); print("stop %5.1fs %-12s <- %s" % (ts, FMT(v), " ".join(WORDS[i:i + 4])))
         at = sys.argv[sys.argv.index("--sheet") + 1:]          # optional: --sheet 12.5,30 checks those seconds
         ims = [frame(t).resize((216, 384)) for t in ([float(x) for x in at[0].split(",")] if at else np.arange(0.3, DUR, 3.0))]
         sheet = Image.new("RGB", (216 * 8, 384 * math.ceil(len(ims) / 8)))

@@ -27,3 +27,28 @@ Copy each title and description as it is. Every description ends with the same h
 | waves | The Bigger The Wave, The Scarier It Gets 🌊 | Rogue waves, a 524 m wave in Alaska, and the wave from the asteroid that killed the dinosaurs. |
 
 **Pinned comment idea (works on all of them):** "Which fact got you the most? 👇 Comment the number of seconds!"
+
+## Batch 2
+
+| folder | title | description |
+|---|---|---|
+| wind | The Faster The Wind, The Scarier It Gets 🌪️ | Hurricanes, a 480 km/h tornado, Neptune's winds… and the wind from the Sun that's hitting you right now. |
+| jump | How High Could You Jump On Other Planets? 🚀 | Jupiter, the Moon, Pluto… and the place where one jump means you never come back down. |
+| radiation | The More Radiation, The Scarier It Gets ☢️ | Radioactive bananas, astronauts seeing flashes, and the Elephant's Foot under Chernobyl. |
+| magnet | The Stronger The Magnet, The Weirder It Gets 🧲 | A floating frog, a magnet that blew its doors open, and a star that could pull your atoms apart. |
+| volts | The Higher The Voltage, The Scarier It Gets ⚡ | Electric eels, 20,000-volt static shocks, and 300 million volts of lightning. |
+| volcano | The Bigger The Eruption, The Scarier It Gets 🌋 | The year without a summer, the supervolcano under Yellowstone, and the eruption behind the Great Dying. |
+| more | The More There Are, The Crazier It Gets 🤯 | More trees than stars, 2.5 million ants for every person, and more atoms in you than stars in the universe. |
+| shorter | The Shorter The Moment, The Weirder It Gets ⏱️ | A blink, a nanosecond, the shortest time ever measured… and the moment where physics breaks. |
+| impact | The Bigger The Asteroid, The Scarier It Gets ☄️ | Chelyabinsk, Tunguska, the dinosaurs… and the planet-sized crash that made our Moon. |
+| slower | The Slower It Gets, The Weirder It Gets 🦥 | Sloths with plants in their fur, glaciers, and continents that move as fast as your nails grow. |
+| deadliest | The Deadlier The Animal, The Scarier It Gets 🦟 | Sharks, hippos, crocodiles, snakes… and the deadliest animal on Earth weighs less than a grain of rice. |
+| rain | The Further From Earth, The Weirder The Weather Gets 🌧️ | Acid rain, dry ice snow, diamond rain, sideways glass rain… and a planet where it rains iron. |
+| survive | The Longer You Go Without, The Scarier It Gets ⏳ | Air, water, sleep and food: the real records. Please never try any of this. |
+| spicy | The Spicier It Gets, The Scarier It Gets 🌶️ | Jalapeño, ghost pepper, Pepper X… and a plant 1,000 times hotter than pure capsaicin. |
+| heartbeat | The Faster The Heartbeat, The Weirder It Gets ❤️ | A frog that freezes solid, a whale heart that beats twice a minute, and a shrew at 1,500 beats. |
+| migrate | The Further They Travel, The Crazier It Gets 🦋 | Butterflies, whales, an 11-day nonstop flight… and a bird that flies to the Moon and back three times. |
+| sleep | The More They Sleep, The Weirder It Gets 😴 | A bird that sleeps while flying, elephants that barely sleep, koalas… and dolphins that never fully sleep. |
+| dinosaurs | The Bigger The Dinosaur, The Scarier It Gets 🦖 | Turkey-sized raptors, T. rex, Argentinosaurus… and the biggest animal ever is alive today. |
+| spin | The Faster It Spins, The Crazier It Gets 🌀 | Figure skaters, F1 engines, a spinning dead star… and why your dentist's drill beats it. |
+| legs | The More Legs, The Creepier It Gets 🐛 | Insects, spiders, centipedes… and the 1,306-legged creature found deep underground. |
