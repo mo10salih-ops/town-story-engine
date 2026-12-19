@@ -10,7 +10,7 @@ YELLOW = {"rogue", "wave", "surfed", "portugal", "tsunami", "japan", "building",
 RED = {"scarier", "nowhere", "killed", "nobody"}
 SFX = [[T("measured") - 0.2, "thud", 0.6], [T("landslide"), "thud", 0.9], [T("hit", n=1), "thud", 1.0]]
 
-def wave(d, h, a, t, col=(30, 110, 190)):
+def swell(d, h, a, t, col=(30, 110, 190)):
     base = 1300
     pts = [(x, base - h * math.sin(math.pi * min(1, x / 760)) ** 2 * (1 if x < 760 else max(0, 1 - (x - 760) / 320)) + math.sin(x / 50 + t * 3) * 8) for x in range(0, W + 41, 40)]
     d.polygon([(0, H), (0, base)] + pts + [(W, base), (W, H)], fill=col + (int(255 * a),))
@@ -25,11 +25,11 @@ def building(d, x, w, h, a, base=1300):
 
 def facts(d, t):
     a = fade(t, -1, T("twenty", "five") - 0.1)
-    if a: wave(d, 140 + 60 * ease(t / 2), a, t)
+    if a: swell(d, 140 + 60 * ease(t / 2), a, t)
     a = fade(t, T("rogue") - 0.3, T("twenty", "six") - 0.2)
     if a:
         h = 260 + 360 * ease((t - T("nowhere") + 0.3) / 1.0)
-        wave(d, h, a, t)
+        swell(d, h, a, t)
         bx, by = 300, 1300 - h * math.sin(math.pi * 300 / 760) ** 2 - 20
         d.polygon([(bx - 70, by), (bx + 70, by), (bx + 50, by + 30), (bx - 50, by + 30)], fill=(150, 60, 40, int(255 * a)))
         d.line([(bx, by), (bx, by - 120)], fill=(240, 240, 240, int(255 * a)), width=6)
@@ -37,7 +37,7 @@ def facts(d, t):
     pill(d, "THE STORIES WERE TRUE", 1380, fade(t, T("measured") - 0.2, T("twenty", "six") - 0.2), (239, 68, 68))
     a = fade(t, T("twenty", "six") - 0.3, T("forty", "meters") - 0.2)
     if a:
-        h = 640; wave(d, h, a, t)
+        h = 640; swell(d, h, a, t)
         sx, sy = 520 + math.sin(t) * 20, 1300 - h * math.sin(math.pi * 520 / 760) ** 2 - 30
         d.line([(sx - 60, sy + 20), (sx + 60, sy)], fill=(250, 204, 21, int(255 * a)), width=12)
         circ(d, sx, sy - 60, 14, fill=(30, 30, 30, int(255 * a)))
@@ -47,7 +47,7 @@ def facts(d, t):
     a = fade(t, T("forty", "meters") - 0.3, T("five", "hundred", "twenty") - 0.2)
     if a:
         building(d, 820, 150, 400, a)
-        wave(d, 560, a, t, (40, 90, 140))
+        swell(d, 560, a, t, (40, 90, 140))
     pill(d, "AS HIGH AS A 10 STORY BUILDING", 1380, fade(t, T("ten") - 0.2, T("five", "hundred", "twenty") - 0.2))
     a = fade(t, T("five", "hundred", "twenty") - 0.3, T("one", "and", "a", "half") - 0.2)
     if a:
@@ -59,7 +59,7 @@ def facts(d, t):
             ea = a * ease((t - T("empire") + 0.4) / 0.4)
             d.rectangle([880, 760, 960, 1300], fill=(60, 64, 80, int(255 * ea)))
             d.rectangle([900, 680, 940, 760], fill=(60, 64, 80, int(255 * ea))); d.line([(920, 680), (920, 600)], fill=(60, 64, 80, int(255 * ea)), width=6)
-        wave(d, 760 * ease((t - T("landslide")) / 1.5), a, t, (40, 100, 160))
+        swell(d, 760 * ease((t - T("landslide")) / 1.5), a, t, (40, 100, 160))
     pill(d, "TALLEST WAVE EVER RECORDED", 1380, fade(t, T("tallest") - 0.2, T("one", "and", "a", "half") - 0.2), (239, 68, 68))
     a = fade(t, T("sixty") - 0.3, T("around") - 0.2)
     if a:
@@ -70,7 +70,7 @@ def facts(d, t):
             d.polygon([(x - 50, y - 30), (x - 300, y - 400), (x + 30, y - 50)], fill=(255, 140, 40, int(200 * a)))
             circ(d, x, y, 70, fill=(110, 90, 80, int(255 * a)))
         else:
-            wave(d, 900 * ease((t - th) / 1.5), a, t, (30, 70, 120))
+            swell(d, 900 * ease((t - th) / 1.5), a, t, (30, 70, 120))
             d.rectangle([930, 1300 - 420, 950, 1300], fill=(200, 210, 230, int(255 * a)))
     pill(d, "~2x THE TALLEST BUILDING", 1380, fade(t, T("twice") - 0.2, T("around") - 0.2), (239, 68, 68))
     a = fade(t, T("around") - 0.3, DUR + 1)
